@@ -41,6 +41,17 @@ em{font-style:italic;color:var(--acc)}
 .hero .ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 10%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero .tx{margin-top:-34px;position:relative}
 .hero h1{margin:12px 0 14px} .hero .sub{color:var(--mut);font-size:18px;margin-bottom:24px;max-width:26em}
+/* Варианты упаковки ?v=1|2|3: короткое фото, пункты под заголовком */
+.pts{list-style:none;margin:-6px 0 22px;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.3}
+.pts li i{font-style:normal;font-family:var(--serif);color:var(--acc);font-size:19px;line-height:1.2}
+.pts.x li i{color:var(--mut)}
+.pts+.fit{color:var(--fg);font-family:var(--serif);font-style:italic;font-size:19px;margin:-8px 0 20px}
+body.vv .hero .ph img{aspect-ratio:2/1;object-position:50% 14%}
+body.vv .hero h1{font-size:clamp(32px,9.4vw,44px);margin:8px 0 10px}
+body.vv .hero .sub{margin-bottom:14px;font-size:16.5px;line-height:1.35}
+body.vv .pts{gap:7px;margin:0 0 16px} body.vv .pts li{font-size:16px}
+body.vv .pts+.fit{margin:-6px 0 14px}
 
 .acts{margin-top:26px;display:grid}
 .act{display:grid;grid-template-columns:62px 1fr;gap:6px 14px;padding:26px 0;border-top:1px solid var(--line)}
@@ -108,7 +119,8 @@ s[data-old]{font-family:var(--sans);font-weight:400;font-size:.55em;opacity:.6;t
   .top{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px;font-family:var(--serif);font-size:22px}
   .top .btn{width:auto;padding:12px 20px;font-size:15px}
   .hero .w.g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-left:22px!important;padding-right:22px!important} .hero .tx.w{padding:0}
-  .hero .ph{order:2} .hero .ph img{aspect-ratio:1/1;border-radius:22px;-webkit-mask-image:none;mask-image:none}
+  .hero .ph{order:2} .hero .ph img,body.vv .hero .ph img{aspect-ratio:1/1;border-radius:22px;-webkit-mask-image:none;mask-image:none}
+  body.vv .hero h1{font-size:revert-layer}
   .hero .tx{margin-top:0} .hero h1{margin:18px 0 20px} .hero .sub{font-size:21px;margin-bottom:34px} .hero .btn{max-width:420px}
   .acts{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
   .act,.act:last-child{display:flex;flex-direction:column;gap:12px;padding:30px 28px 28px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);min-height:330px}
@@ -137,6 +149,7 @@ s[data-old]{font-family:var(--sans);font-weight:400;font-size:.55em;opacity:.6;t
     <div class="lab">27–29 ноября · Zoom · 19:30 Кишинёв</div>
     <h1 id="hH">Клиенты из&nbsp;соцсетей <em>с&nbsp;ИИ</em></h1>
     <p class="sub" id="hS">Три вечера с Маленой Покладовой.</p>
+    <ul class="pts" id="hP" hidden></ul><p class="fit" id="hF" hidden></p>
     <a class="btn" href="#bilety" data-buy="ticket"><span>Билет на три вечера</span><b><s data-old>$50</s> <span data-price>$15</span></b></a>
     <p class="up" data-up></p>
     <a class="gift" href="#macbook"><i></i>В один из вечеров разыграем розовый MacBook</a>
@@ -144,7 +157,7 @@ s[data-old]{font-family:var(--sans);font-weight:400;font-size:.55em;opacity:.6;t
 </div></section>
 
 <section class="sec" id="programma"><div class="w">
-  <div class="lab">Программа</div><h2>Каждый вечер <em>одна победа</em></h2>
+  <div class="lab">Программа</div><h2 id="pH">Каждый вечер <em>одна победа</em></h2>
   <div class="acts">
     <article class="act"><div class="n">I</div><div class="day">Пятница, 27 ноября</div><h3>Почему вас пролистывают</h3><p class="get">Заберёте: <b>свою уникальность в одной фразе</b></p></article>
     <article class="act"><div class="n">II</div><div class="day">Суббота, 28 ноября</div><h3>Как проявляться, чтобы вас запомнили</h3><p class="get">Заберёте: <b>свой формат контента и идеи первых роликов</b></p></article>
@@ -230,6 +243,30 @@ s[data-old]{font-family:var(--sans);font-weight:400;font-size:.55em;opacity:.6;t
     blog:['Блог, который <em>приносит результат</em>','Три вечера: почему контент не приводит заявок и что с этим делать.']
   };
   var a=(utm.a||'').toLowerCase();
+
+  /* Варианты упаковки: ?v=1|2|3 (запоминается за посетителем, уходит в события и в оплату как v1..v3) */
+  var VAR={
+    '1':{h:'Соцсети, которые <em>приводят клиентов</em>',s:'Три вечера с нуля. Сложное делает ИИ, вы повторяете по шагам с телефона.',
+      pts:['С нуля: без опыта, команды и бюджета','Каждый вечер одно готовое решение','Показываем на экране, вы повторяете за нами'],mark:['✓','✓','✓'],
+      ph:'Три вечера, <em>три простых шага</em>',
+      acts:[['Что сказать о себе, чтобы не пролистали','одну фразу: кто вы и почему выбирать вас'],['Что снимать и о чём писать','свой формат контента и идеи первых роликов'],['Как превратить просмотры в клиентов','свои три цифры и план роста']]},
+    '2':{h:'3 вечера. <em>3 готовых результата</em>',s:'За три вечера вы вместе с ИИ собираете основу, которая приводит клиентов из соцсетей. С нуля, по шагам.',
+      pts:['Фраза о себе, после которой вас не пролистывают','Свой формат контента и идеи первых роликов','Три цифры и план, как получать клиентов'],mark:['1','2','3'],
+      ph:'Каждый вечер <em>один результат</em>',
+      acts:[['Вечер 1. Ваша фраза','свою уникальность в одной фразе'],['Вечер 2. Ваш контент','свой формат и идеи первых роликов'],['Вечер 3. Ваши клиенты','свои три цифры и план роста']]},
+    '3':{h:'Вас <em>пролистывают?</em>',s:'За три вечера разберёмся почему и что с этим сделать. С ИИ, с нуля, по шагам.',
+      pts:['Постите, а клиентов из соцсетей нет','Не знаете, что снимать и о чём писать','У других получается, а у вас нет'],mark:['✗','✗','✗'],x:1,fit:'Эти три вечера для вас.',
+      ph:'От «меня пролистывают» <em>до клиентов</em>',
+      acts:[['Почему вас пролистывают','свою уникальность в одной фразе'],['Как проявляться, чтобы вас запомнили','свой формат контента и идеи первых роликов'],['Три цифры, которые приводят клиентов','свои цифры и план роста']]}
+  };
+  var v=q('v'); try{ if(VAR[v]) localStorage.setItem('int_v',v); else v=localStorage.getItem('int_v')||''; }catch(e){}
+  if(q('v')==='0'){ v=''; try{ localStorage.removeItem('int_v'); }catch(e){} }
+  if(VAR[v] && !HERO[a]){ var V=VAR[v]; a='v'+v; document.body.classList.add('vv');
+    document.getElementById('hH').innerHTML=V.h; document.getElementById('hS').textContent=V.s;
+    var ul=document.getElementById('hP'); ul.innerHTML=V.pts.map(function(t,i){ return '<li><i>'+V.mark[i]+'</i><span>'+t+'</span></li>'; }).join(''); ul.hidden=false; if(V.x) ul.classList.add('x');
+    if(V.fit){ var f=document.getElementById('hF'); f.textContent=V.fit; f.hidden=false; }
+    document.getElementById('pH').innerHTML=V.ph;
+    [].forEach.call(document.querySelectorAll('#programma .act'),function(el,i){ el.querySelector('h3').textContent=V.acts[i][0]; el.querySelector('.get b').textContent=V.acts[i][1]; }); }
   if(HERO[a]){ document.getElementById('hH').innerHTML=HERO[a][0]; document.getElementById('hS').textContent=HERO[a][1];
     var t=document.querySelector('.tile[data-a="'+a+'"]'); if(t){ t.classList.add('me'); t.parentNode.insertBefore(t,t.parentNode.firstChild); } }
 
