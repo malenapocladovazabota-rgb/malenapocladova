@@ -231,8 +231,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
   <div class="wrap">
     <div class="ey">Обучение Малены и Льва Покладовых</div>
     <h1 style="margin-top:14px"><em>New</em> SMM</h1>
-    <p class="lead">Программа по блокам, три тарифа, цены и оплата. Всё, что нужно, чтобы выбрать формат и занять место в ноябрьском потоке.</p>
-    <div class="chips"><span class="chip">Старт в ноябре</span><span class="chip">2 месяца</span><span class="chip">Онлайн</span><span class="chip">Доступ к урокам 12 месяцев</span></div>
+    <p class="lead">Программа по блокам, три тарифа, цены и оплата. Всё, что нужно, чтобы выбрать формат и занять место.</p>
+    <div class="chips"><span class="chip">2 месяца</span><span class="chip">Онлайн</span><span class="chip">Доступ к урокам 12 месяцев</span></div>
     <div class="nav"><a href="#program">Программа</a><a href="#tariffs">Тарифы</a><a href="#prices" class="alt">Цены</a><a href="#pay" class="alt">Оплата и рассрочка</a></div>
   </div>
 </section>
@@ -301,8 +301,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 <section id="prices" class="dk">
   <div class="wrap">
     <div class="ey">Цены</div>
-    <h2>Цена растёт <em>ближе к старту</em></h2>
-    <p class="lead" id="pnote">Чем раньше вы занимаете место, тем ниже цена. Депозит $100 фиксирует цену на дату брони до самого старта.</p>
+    <h2>Цены <em>на обучение</em></h2>
+    <p class="lead" id="pnote">Есть беспроцентная рассрочка. Депозит $100 держит за вами место и засчитывается в оплату.</p>
     <div class="steps" id="steps"></div>
     <p class="lead" style="font-size:16px">Тариф «Под ключ»: $5 000, цена не меняется. Все цены в долларах США.</p>
   </div>
@@ -317,7 +317,7 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
       <div class="card">
         <div class="k">Бронь</div>
         <h3>Забронировать место за $100</h3>
-        <p>Депозит держит за вами место и сегодняшнюю цену до старта потока и засчитывается в оплату. До старта возвращаем по первой просьбе.</p>
+        <p>Депозит держит за вами место и засчитывается в оплату. До начала обучения возвращаем по первой просьбе.</p>
         <a class="btn" href="#apply" data-kind="deposit">Забронировать место</a>
       </div>
       <div class="card calc">
@@ -383,7 +383,7 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
   <div class="wrap faq">
     <div class="ey">Вопросы</div>
     <h2>Коротко <em>об условиях</em></h2>
-    <details><summary>Когда старт и сколько длится обучение?</summary><p>Старт в ноябре, точную дату присылаем всем, кто записался. Обучение идёт 2 месяца с первого урока. Уроки и шаблоны остаются доступны 12 месяцев с даты старта.</p></details>
+    <details><summary>Когда старт и сколько длится обучение?</summary><p>Начинаете сразу после оформления: открываем доступ к платформе и чату. Обучение идёт 2 месяца с первого урока. Уроки и шаблоны остаются доступны 12 месяцев с даты старта.</p></details>
     <details><summary>Успею ли я совмещать с работой?</summary><p>Все уроки в записи на платформе, эфиры тоже записываются. Задания можно сдавать в своём темпе в течение двух месяцев потока.</p></details>
     <details><summary>Как оформляется участие?</summary><p>После заявки мы присылаем договор, вы подписываете его по ссылке с телефона. Затем оплата целиком или первый платёж рассрочки, и мы открываем доступ к платформе и чату.</p></details>
     <details><summary>Можно ли вернуть деньги?</summary><p>До старта потока возвращаем всю сумму. В первые 14 дней после старта возвращаем оплату за вычетом недель, которые уже прошли. Подробно всё записано в договоре.</p></details>
@@ -398,11 +398,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 <script>
 (function(){
 /* ─── Данные ─── */
-var STEPS=[ /* даты включительно; держать в синхроне с функцией newsmm-apply */
-  {until:'2026-10-05', label:'до 5 октября', zero:1200, upskill:2000},
-  {until:'2026-10-19', label:'6–19 октября', zero:1300, upskill:2100},
-  {until:'2026-11-30', label:'с 20 октября до старта', zero:1400, upskill:2200},
-  {until:'9999-12-31', label:'после старта потока', zero:1500, upskill:2500, final:true}
+var STEPS=[ /* цена фиксированная (Лев 30.11): держать в синхроне с club_config.newsmm_price_steps */
+  {until:'9999-12-31', label:'Цена', zero:1200, upskill:2000, final:true}
 ];
 var CLOSED=5000, OWN_MAX=4;
 var FN='https://kjyfbfqcgretrbupyhiq.supabase.co/functions/v1/newsmm-apply';
@@ -523,7 +520,7 @@ $('#tf').innerHTML=T.map(function(t){
   var now=price(t.id), fp=fin[t.id];
   return '<div class="tf'+(t.hot?' hot':'')+'"><span class="kind">Вы делаете по нашей системе</span><h3>'+t.name+'</h3><p class="for">'+t.for+'</p><ul>'+t.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
     '<div class="out"><b>Через два месяца</b>'+t.out+'</div>'+
-    '<div class="price"><div class="now">'+fmt(now)+'</div><div class="old">Финальная цена '+fmt(fp)+' · есть рассрочка</div>'+
+    '<div class="price"><div class="now">'+fmt(now)+'</div><div class="old">есть беспроцентная рассрочка</div>'+
     '<a class="btn" href="#apply" data-tar="'+t.id+'" data-kind="deposit">Забронировать за $100</a></div></div>';
 }).join('');
 
@@ -537,8 +534,7 @@ var rows=[
  ['Личная стратегия от Малены','Нет','Да'],
  ['Личные созвоны с Маленой и Львом','Нет','Два'],
  ['Доступ к урокам','12 месяцев','12 месяцев'],
- ['Цена сейчас',fmt(price('zero')),fmt(price('upskill'))],
- ['Финальная цена',fmt(fin.zero),fmt(fin.upskill)]
+ ['Цена',fmt(price('zero')),fmt(price('upskill'))]
 ];
 $('#cmp').innerHTML='<thead><tr><th></th><th>С нуля</th><th>Повышение квалификации</th></tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
 
@@ -551,7 +547,7 @@ lis('#tkRes',['Упакованный аккаунт и сайт','30 готов
 /* Цены */
 $('#steps').innerHTML=STEPS.map(function(s,i){
   if(i<si) return ''; // прошедшие ступени цены не показываем
-  return '<div class="st'+(i===si?' cur':'')+(i<si?' past':'')+'"><div class="d">'+s.label+'</div><div class="p">С нуля '+fmt(s.zero)+'<br>Повышение '+fmt(s.upskill)+(s.final?'<small>финальная цена</small>':'')+'</div>'+(i===si?'<div class="flag">Действует сейчас</div>':'')+'</div>';
+  return '<div class="st'+(i===si?' cur':'')+(i<si?' past':'')+'"><div class="d">'+s.label+'</div><div class="p">С нуля '+fmt(s.zero)+'<br>Повышение '+fmt(s.upskill)+''+'</div>'+''+'</div>';
 }).join('');
 
 /* Калькулятор */

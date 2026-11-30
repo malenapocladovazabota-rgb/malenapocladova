@@ -262,7 +262,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--wine)}
     <div class="lab anim">Обучение Малены и Льва Покладовых</div>
     <div class="big anim d1" style="margin-top:10px;font-size:60px"><em>New</em> SMM</div>
     <div class="anim d2" style="margin-top:12px"><span class="hl">Программа, тарифы и оплата.</span><br><span class="hl">Всё, чтобы выбрать формат и занять место.</span></div>
-    <div class="chips anim d3" style="margin-top:14px"><span class="chip">Старт в ноябре</span><span class="chip">2 месяца</span><span class="chip">Онлайн</span><span class="chip">Доступ 12 месяцев</span></div>
+    <div class="chips anim d3" style="margin-top:14px"><span class="chip">2 месяца</span><span class="chip">Онлайн</span><span class="chip">Доступ 12 месяцев</span></div>
   </section>
 
   <!-- 2 · кто ведёт -->
@@ -493,8 +493,8 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--wine)}
   <!-- цены -->
   <section class="st ink" data-t="10" data-name="prices">
     <div class="lab anim">Цены</div>
-    <div class="mid anim d1" style="margin-top:8px">Цена растёт <em>ближе к старту</em></div>
-    <p class="mini anim d1" style="margin-top:6px">Депозит $100 фиксирует сегодняшнюю цену до самого старта.</p>
+    <div class="mid anim d1" style="margin-top:8px">Цены <em>на обучение</em></div>
+    <p class="mini anim d1" style="margin-top:6px">Есть беспроцентная рассрочка. Депозит $100 держит место и засчитывается в оплату.</p>
     <div class="push"></div>
     <div class="steps anim d2" id="steps"></div>
     <p class="mini anim d3" style="margin-top:10px">«Под ключ»: $5 000, цена не меняется. Все цены в долларах США.</p>
@@ -507,7 +507,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--wine)}
     <div class="mid anim d1" style="margin-top:8px">Три способа <em>занять место</em></div>
     <div class="card anim d2" style="margin-top:14px">
       <h3>Забронировать место за $100</h3>
-      <p>Держит место и сегодняшнюю цену до старта, засчитывается в оплату. До старта возвращаем по первой просьбе.</p>
+      <p>Держит за вами место и засчитывается в оплату. До начала обучения возвращаем по первой просьбе.</p>
       <button type="button" class="go" data-kind="deposit">Забронировать место</button>
     </div>
     <div class="card anim d3" style="margin-top:12px">
@@ -584,10 +584,7 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--wine)}
 
   /* ─── цены: держать в синхроне с функцией newsmm-apply ─── */
   var STEPS=[
-    {until:'2026-10-05', label:'до 5 октября', zero:1200, upskill:2000},
-    {until:'2026-10-19', label:'6–19 октября', zero:1300, upskill:2100},
-    {until:'2026-11-30', label:'с 20 октября до старта', zero:1400, upskill:2200},
-    {until:'9999-12-31', label:'после старта', zero:1500, upskill:2500, final:true}
+    {until:'9999-12-31', label:'Цена', zero:1200, upskill:2000, final:true}
   ];
   var CLOSED=5000, OWN_MAX=4;
   function today(){ return new Date(Date.now()-8*3600e3).toISOString().slice(0,10); }
@@ -596,10 +593,10 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--wine)}
   function fmt(n){ return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
   var si=stepIdx(), fin=STEPS[STEPS.length-1];
   [].forEach.call(document.querySelectorAll('[data-price]'),function(e){ e.textContent=fmt(price(e.getAttribute('data-price'))); });
-  [].forEach.call(document.querySelectorAll('[data-final]'),function(e){ var t=e.getAttribute('data-final'); e.textContent='финальная цена '+fmt(fin[t])+' · есть рассрочка'; });
+  [].forEach.call(document.querySelectorAll('[data-final]'),function(e){ var t=e.getAttribute('data-final'); e.textContent='есть беспроцентная рассрочка'; });
   $('#steps').innerHTML=STEPS.map(function(s,k){
     if(k<si) return ''; // прошедшие ступени цены не показываем
-    return '<div class="sp'+(k===si?' cur':'')+(k<si?' past':'')+'"><div class="d">'+s.label+(k===si?'<span class="now">сейчас</span>':'')+'</div><div class="p">С нуля <b>'+fmt(s.zero)+'</b><br>Повышение <b>'+fmt(s.upskill)+'</b></div></div>';
+    return '<div class="sp'+(k===si?' cur':'')+(k<si?' past':'')+'"><div class="d">'+s.label+''+'</div><div class="p">С нуля <b>'+fmt(s.zero)+'</b><br>Повышение <b>'+fmt(s.upskill)+'</b></div></div>';
   }).join('');
 
   /* ─── аналитика: та же таблица, что у /stories, page=programma ─── */
